@@ -1,0 +1,26 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+psycopg[binary]==3.2.3
+alembic==1.13.3
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-multipart==0.0.12
+
+# auth / security
+PyJWT==2.9.0
+bcrypt==4.2.0
+
+# agents
+langchain==0.3.7
+langgraph==0.2.45
+langchain-anthropic==0.2.4
+langchain-openai==0.2.5
+
+# resume extraction
+pdfplumber==0.11.4
+python-docx==1.1.2
+
+# dev/test
+pytest==8.3.3
+httpx==0.27.2

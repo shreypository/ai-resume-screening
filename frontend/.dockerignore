@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+.git
+.gitignore
+*.log
+.env
+.env.*
+Dockerfile
+Dockerfile.prod
+.dockerignore
+**/*.test.js
+**/*.test.jsx

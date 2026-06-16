@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: resume-screening
+  labels:
+    app.kubernetes.io/name: backend
+data:
+  # Offline-by-default providers (Phase 7 abstractions). Swap to s3/redis here
+  # once the corresponding skeletons are wired and credentials are provided.
+  LLM_PROVIDER: "mock"
+  EMBEDDING_PROVIDER: "mock"
+  STORAGE_PROVIDER: "local"
+  QUEUE_PROVIDER: "memory"
+  CACHE_PROVIDER: "memory"
+  QUEUE_WORKER_ENABLED: "true"
+  CACHE_ENABLED: "true"
+  LOG_LEVEL: "INFO"
+  CORS_ORIGINS: '["http://localhost:8080"]'
+  ADMIN_EMAILS: '[]'

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: resume-screening
+  labels:
+    app.kubernetes.io/name: frontend
+data:
+  # The API base is baked into the bundle at build time (VITE_API_URL=/api) and
+  # nginx proxies /api -> backend Service. These values document the runtime
+  # contract and are available for future server-side rendering of config.
+  APP_ENV: "production"
+  BACKEND_SERVICE: "backend:8000"

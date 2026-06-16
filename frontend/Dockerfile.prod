@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+# ----- build stage: compile the SPA with Vite -----
+FROM node:20-alpine AS build
+WORKDIR /app
+
+# Install deps first (layer cached unless package manifests change).
+COPY package.json package-lock.json* ./
+RUN npm ci 2>/dev/null || npm install
+
+COPY . .
+# Same-origin API access in production: the SPA calls "/api/*", which nginx
+# reverse-proxies to the backend (no CORS, no hard-coded host). Override at build
+# time for setups that talk to the backend directly.
+ARG VITE_API_URL=/api
+ENV VITE_API_URL=$VITE_API_URL
+RUN npm run build
+
+# ----- runtime stage: serve static dist with nginx -----
+FROM nginx:1.27-alpine AS runtime
+# Drop the default site; install our SPA + proxy config.
+RUN rm -f /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 80
+# Liveness: nginx serves the static healthcheck route.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget -qO- http://localhost/healthz >/dev/null 2>&1 || exit 1
+
+# nginx:alpine already runs as a non-root worker; master binds :80 (allowed).
+CMD ["nginx", "-g", "daemon off;"]

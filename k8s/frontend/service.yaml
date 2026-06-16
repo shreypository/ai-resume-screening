@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: resume-screening
+  labels:
+    app.kubernetes.io/name: frontend
+spec:
+  # ClusterIP behind an Ingress in production. Switch to LoadBalancer/NodePort
+  # for direct exposure during evaluation.
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
